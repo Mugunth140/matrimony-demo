@@ -162,24 +162,90 @@ case "${1:-help}" in
         fi
         ;;
 
+    ssl)
+        info "Issuing SSL certificate for ${DEMO_DOMAIN}..."
+        echo ""
+        # Issue cert via the production certbot container (shares /etc/letsencrypt)
+        if docker ps --format '{{.Names}}' | grep -q '^matrimony-certbot$'; then
+            docker exec matrimony-certbot certbot certonly \
+                --webroot -w /var/www/certbot \
+                -d "${DEMO_DOMAIN}" \
+                --agree-tos --no-eff-email \
+                -m "${CERTBOT_EMAIL:-sriangalammanspsk2020@gmail.com}"
+            echo ""
+            ok "SSL certificate issued for ${DEMO_DOMAIN}"
+            info "Auto-renewal is handled by the production certbot container (every 12h)."
+            echo ""
+            info "Now inject the nginx config:  ./demo.sh inject-nginx"
+        else
+            err "Production certbot container (matrimony-certbot) is not running!"
+            echo "   Start production first:  docker compose -f docker-compose.prod.yml up -d"
+        fi
+        ;;
+
+    ssl-renew)
+        info "Force-renewing SSL certificate for ${DEMO_DOMAIN}..."
+        if docker ps --format '{{.Names}}' | grep -q '^matrimony-certbot$'; then
+            docker exec matrimony-certbot certbot renew --force-renewal \
+                --cert-name "${DEMO_DOMAIN}"
+            echo ""
+            ok "SSL certificate renewed for ${DEMO_DOMAIN}"
+            # Reload nginx in production container to pick up new cert
+            docker exec matrimony-frontend nginx -s reload 2>/dev/null && \
+                ok "Nginx reloaded." || warn "Could not reload nginx (matrimony-frontend not running?)."
+        else
+            err "Production certbot container (matrimony-certbot) is not running!"
+        fi
+        ;;
+
+    inject-nginx)
+        info "Injecting demo nginx config into production frontend container..."
+        SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+        if docker ps --format '{{.Names}}' | grep -q '^matrimony-frontend$'; then
+            docker cp "${SCRIPT_DIR}/nginx/demo-matrimony.conf" matrimony-frontend:/etc/nginx/conf.d/demo.conf
+            docker exec matrimony-frontend nginx -t && \
+                docker exec matrimony-frontend nginx -s reload
+            ok "Demo nginx config injected and nginx reloaded."
+        else
+            err "Production frontend container (matrimony-frontend) is not running!"
+        fi
+        ;;
+
+    ssl-status)
+        info "Checking SSL certificate status for ${DEMO_DOMAIN}..."
+        echo ""
+        if docker ps --format '{{.Names}}' | grep -q '^matrimony-certbot$'; then
+            docker exec matrimony-certbot certbot certificates -d "${DEMO_DOMAIN}" 2>/dev/null || \
+                warn "No certificate found for ${DEMO_DOMAIN}. Run: ./demo.sh ssl"
+        else
+            err "Production certbot container (matrimony-certbot) is not running!"
+        fi
+        ;;
+
     *)
         echo ""
         echo "Usage: ./demo.sh <command>"
         echo ""
         echo "Commands:"
-        echo "  up        Build & start demo"
-        echo "  down      Stop & remove demo containers"
-        echo "  restart   Quick restart (no rebuild)"
-        echo "  rebuild   Full rebuild from scratch"
-        echo "  logs      Tail all demo logs"
-        echo "  logs-be   Tail backend logs only"
-        echo "  logs-fe   Tail frontend logs only"
-        echo "  logs-db   Tail database logs only"
-        echo "  health    Check demo health"
-        echo "  status    Show container status"
-        echo "  seed      Run seed script in backend"
-        echo "  shell-db  Open MySQL shell"
-        echo "  nuke      DESTROY demo (data + containers)"
+        echo "  up            Build & start demo"
+        echo "  down          Stop & remove demo containers"
+        echo "  restart       Quick restart (no rebuild)"
+        echo "  rebuild       Full rebuild from scratch"
+        echo "  logs          Tail all demo logs"
+        echo "  logs-be       Tail backend logs only"
+        echo "  logs-fe       Tail frontend logs only"
+        echo "  logs-db       Tail database logs only"
+        echo "  health        Check demo health"
+        echo "  status        Show container status"
+        echo "  seed          Run seed script in backend"
+        echo "  shell-db      Open MySQL shell"
+        echo "  nuke          DESTROY demo (data + containers)"
+        echo ""
+        echo "SSL Commands:"
+        echo "  ssl           Issue SSL cert for demo subdomain"
+        echo "  ssl-renew     Force-renew SSL cert"
+        echo "  ssl-status    Check cert expiry & status"
+        echo "  inject-nginx  Copy demo nginx config into prod container"
         echo ""
         ;;
 esac
