@@ -1,0 +1,289 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Meera+Inimai&display=swap");
+
+.display-biodata-container {
+    font-variant-ligatures: none;
+    transform: translateZ(0);
+    /* improves subpixel rendering */
+}
+
+/* TITLE BELOW HEADER IMAGE */
+.display-div {
+    margin-top: 1px !important;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    position: relative;
+    bottom: 38px;
+}
+
+.display-div h2 {
+    padding: 4px 10px;
+    display: inline;
+    background-color: white;
+    border-radius: 5px;
+    color: red;
+}
+
+/* MAIN BIODATA PAGE CONTAINER */
+.display-biodata-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 1275px;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 0;
+    background: white;
+    font-family: "Noto Sans Tamil", Arial, sans-serif;
+    border: 2px solid #333;
+    overflow-x: auto;
+}
+
+/* HEADER BANNER */
+.display-header {
+    background: #b3f0ab;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.display-header img {
+    width: 1275px;
+    height: 340px;
+}
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+/* ================= MAIN CONTAINER ================= */
+.display-biodata-container {
+  width: 1275px;
+  margin: 20px auto;
+  background: #fff;
+  border: 2px solid #333;
+  font-family: "Poppins", "Noto Sans Tamil", sans-serif;
+  transition: transform 0.3s ease;
+}
+
+/* ================= HEADER TITLE ================= */
+.display-div {
+  display: flex;
+  justify-content: center;
+  margin-top: -68px;
+}
+
+.display-div h2 {
+  background: #fff;
+  padding: 4px 12px;
+  border-radius: 6px;
+  color: red;
+  font-size: 22px;
+}
+
+/* ================= CONTENT ================= */
+.display-form-content {
+  width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #183c5e;
+}
+
+/* ================= ROW ================= */
+.display-form-row {
+  min-width: 1275px;
+  margin-bottom: 12px;
+  font-size: 32px;
+  line-height: 1.5;
+}
+
+/* ================= DOTTED LINE SYSTEM (IMPORTANT) ================= */
+
+.display-placeholder {
+  display: inline-block;
+  vertical-align: top;
+  min-height: 36px;
+  padding-left: 6px;
+  /* width: auto; */
+}
+
+
+/* ================= ADDRESS FIX ================= */
+.address-placeholder {
+  display: inline-block;
+  vertical-align: top;
+
+  width: 1075px;        /* 🔥 FIXED WIDTH – THIS IS THE KEY */
+  min-height: 36px;
+
+  padding-left: 6px;
+}
+
+
+
+
+/* Dots ONLY for PDF / IMAGE */
+
+.pdf-generation .display-placeholder {
+  background-image: linear-gradient(
+    to right,
+    #183c5e 25%,
+    rgba(255,255,255,0) 0%
+  );
+  background-position: bottom;
+  background-size: 8px 2px;
+  background-repeat: repeat-x;
+
+  padding-bottom: 12px;
+ 
+padding-left:6px;
+}
+
+/* ================= ANSWER TEXT ================= */
+.display-data {
+  display: inline-block;
+  font-size: 30px;
+  font-weight: 600;
+  color: #183c8f;
+  line-height: 1.4;
+
+  white-space: normal;    
+  word-break: break-word; 
+  max-width: 100%;
+}
+
+
+/* PDF size tuning */
+.pdf-generation .display-data {
+  font-size: 28px;
+}
+
+/* ================= FOOTER ================= */
+.display-footer-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+.display-purple-text {
+  color: #8b008b;
+  font-weight: 600;
+}
+
+.display-red-text {
+  color: #c41e3a;
+  font-weight: 600;
+}
+
+.display-maroon-text {
+  color: #7a0019;
+  font-weight: 700;
+}
+
+/* ================= RESPONSIVE VIEW ================= */
+@media screen and (max-width: 1024px) {
+  .display-biodata-container {
+    width: 1275px;
+    transform: none;
+  }
+}
+
+/* ================= PRINT / PDF ================= */
+@media print {
+  .display-biodata-container {
+    border: none;
+    width: 1275px;
+  }
+}
+
+/* ================= PDF GENERATION MODE ================= */
+.pdf-generation {
+  width: 1275px !important;
+  transform: none !important;
+}
+
+
+.header-title-box {
+  display: none;
+}
+
+/* FORCE BOLD for Rasi & Navamsam INSIDE answers */
+.pdf-generation .display-container .planet-text {
+  font-weight: 900 !important;   /* 🔥 FORCE BOLD */
+  font-size: 22px !important;    /* make it clearly visible */
+  color: #8b008b !important;     /* strong dark blue (like your image) */
+}
+
+
+
+
+/* ===============================
+   CENTER RASI & NAVAMSAM VALUES
+   (PDF / IMAGE ONLY)
+   =============================== */
+
+/* Target each horoscope cell */
+.pdf-generation .display-container > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;      /* horizontal center */
+  justify-content: center !important;  /* vertical center */
+  gap: 4px !important;                 /* space between 2–3 values */
+}
+
+/* Planet text inside box */
+.pdf-generation .display-container .planet-text {
+  font-weight: 900 !important;   /* bold */
+  font-size: 20px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  /* white-space: nowrap; */
+}
+
+
+/* ===============================
+   PERFECT CENTERING (PDF / IMAGE)
+   =============================== */
+
+/* Cell itself */
+.pdf-generation .display-container > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Wrapper that holds 1–3 planets */
+.pdf-generation .planet-wrapper {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;     /* horizontal */
+  justify-content: center !important; /* vertical */
+  gap: 4px !important;
+}
+
+/* Planet text */
+.pdf-generation .planet-text {
+  font-weight: 900 !important;
+  font-size: 20px !important;
+  line-height: 1.1 !important;
+  text-align: center !important;
+}
+
+
+
