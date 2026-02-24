@@ -1,7 +1,6 @@
 // =============================================================================
 // DEMO MODE — Membership page with free plans (no pricing)
 // =============================================================================
-import React from "react";
 import { Link } from "react-router-dom";
 
 export default function MembershipPage() {
@@ -134,34 +133,6 @@ export default function MembershipPage() {
                 className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-pink-600 shadow-md transition-transform duration-150 hover:-translate-y-0.5"
               >
                 Choose Premium / Register
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          d="M5 13l4 4L19 7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                        />
-                      </svg>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <Link
-                to="/register"
-                className="mt-6 inline-flex w-full items-center justify-center rounded-lg border-2 border-pink-600 bg-white px-5 py-2.5 text-sm font-semibold text-pink-600 transition-colors duration-200 hover:bg-pink-50"
-              >
-                Choose Basic / Register
               </Link>
             </div>
           </div>
