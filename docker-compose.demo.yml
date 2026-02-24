@@ -3,14 +3,17 @@
 # Usage: docker compose -p matrimony-demo -f docker-compose.demo.yml up -d
 # =============================================================================
 # Port mapping (no conflict with production):
-#   Production: MySQL 3306, Backend 5000, Frontend 80/443
+#   Production: MySQL 3306, Backend 5000, Frontend 80/443 (host-direct)
 #   Demo:       MySQL 3307, Backend 5001, Frontend 3080
 #
-# Architecture:
-#   VPS Host Nginx  ──► demo.sriangalammanmatrimony.com
-#       /           ──► 127.0.0.1:3080  (demo-frontend container)
-#       /api        ──► 127.0.0.1:5001  (demo-backend container)
-#       /socket.io  ──► 127.0.0.1:5001
+# Architecture (no host nginx — production container owns :80/:443):
+#   Production matrimony-frontend ──► demo.sriangalammanmatrimony.com
+#       /           ──► 172.17.0.1:3080  (demo-frontend via Docker gateway)
+#       /api        ──► 172.17.0.1:5001  (demo-backend via Docker gateway)
+#       /socket.io  ──► 172.17.0.1:5001
+#
+# See: nginx/demo-matrimony.conf (injected INTO production container)
+# See: DEMO_DEPLOY.md for full deployment instructions
 # =============================================================================
 
 name: matrimony-demo

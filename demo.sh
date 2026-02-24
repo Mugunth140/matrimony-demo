@@ -56,7 +56,7 @@ case "${1:-help}" in
         echo "  Frontend: http://localhost:3080"
         echo "  Backend:  http://localhost:5001/api"
         echo "  MySQL:    localhost:3307"
-        echo "  Domain:   https://${DEMO_DOMAIN} (if nginx configured)"
+        echo "  Domain:   https://${DEMO_DOMAIN} (after injecting nginx config into prod container)"
         echo ""
         echo "  📝 Logs: ./demo.sh logs"
         ;;
