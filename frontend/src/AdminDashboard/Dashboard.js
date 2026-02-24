@@ -327,8 +327,6 @@ import {
     Bell,
     BookOpen,
     ChevronDown,
-    CreditCard,
-    Crown,
     FileText,
     Globe,
     KeyRound,
@@ -349,24 +347,14 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 const navLinks = [
   { name: "Dashboard", path: "/admin/homedashboard", icon: LayoutDashboard },
   { name: "New Users", path: "/admin/new-users", icon: UserCheck },
-  { name: "Payments", path: "/admin/payments", icon: CreditCard },
+  // { name: "Payments", path: "/admin/payments", icon: CreditCard }, // DEMO: Payments disabled
   { name: "Add Users", path: "/admin/add-users", icon: UserCircle },
   { name: "All Members", path: "/admin/all-members", icon: Users },
-  {
-    name: "Plan Management",
-    path: "/admin/plan-management",
-    icon: CreditCard,
-    adminOnly: true,
-  },
+  // { name: "Plan Management", ... }, // DEMO: Plan Management disabled
   { name: "Manage Members", path: "/admin/manage-members", icon: UserCog },
   { name: "Member BioData", path: "/admin/member-biodata", icon: FileText },
   { name: "Featured Profiles", path: "/admin/featured-profiles", icon: Users },
-  {
-    name: "Premium Members",
-    path: "/admin/premium-members",
-    icon: Crown,
-    adminOnly: true,
-  },
+  // { name: "Premium Members", ... }, // DEMO: Premium Members disabled
   {
     name: "User Passwords",
     path: "/admin/user-passwords",

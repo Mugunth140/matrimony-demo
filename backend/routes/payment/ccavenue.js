@@ -1,374 +1,141 @@
+// =============================================================================
+// DEMO MODE — All payment endpoints return success stubs.
+// No real payment gateway is contacted. No credentials needed.
+// =============================================================================
 
 import express from "express";
-import crypto from "crypto";
-import qs from "querystring";
 import db from "../../config/db.js";
 
 const router = express.Router();
 
-/* =========================================================
-   🔐 LIVE CREDENTIALS (HARDCODE — CCAvenue instruction)
-========================================================= */
-
-const MERCHANT_ID = "4417415";
-const ACCESS_CODE = "AVPV86ML93BN46VPNB";
-const WORKING_KEY = "8D5201FF07BB00FF435BE2C64E38CF32";
-
-/* ⚠️ MUST match CCAvenue registered domain */
-const BASE_URL = "https://sriangalammanmatrimony.com";
-
-/* LIVE PAYMENT URL */
-const CCAVENUE_URL =
-  "https://secure.ccavenue.com/transaction/transaction.do?command=initiateTransaction";
+const BASE_URL = process.env.BASE_URL || "https://demo.sriangalammanmatrimony.com";
 
 /* =========================================================
-   🔐 ENCRYPTION — OFFICIAL CCAvenue AES-128 LOGIC
+   💳 INIT PAYMENT — DEMO STUB (no real gateway)
 ========================================================= */
-
-function encrypt(plainText) {
-  /* Key = MD5 hash (16 bytes) */
-  const key = crypto.createHash("md5").update(WORKING_KEY).digest();
-
-  /* Kit IV sequence */
-  const iv = Buffer.from([
-    0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b,
-    0x0c, 0x0d, 0x0e, 0x0f,
-  ]);
-
-  const cipher = crypto.createCipheriv("aes-128-cbc", key, iv);
-
-  let encrypted = cipher.update(plainText, "utf8", "hex");
-
-  encrypted += cipher.final("hex");
-
-  return encrypted;
-}
-
-
-
-
-/* =========================================================
-   🔓 DECRYPT
-========================================================= */
-
-function decrypt(encText) {
-  const key = crypto.createHash("md5").update(WORKING_KEY).digest();
-
-  const iv = Buffer.from([
-    0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b,
-    0x0c, 0x0d, 0x0e, 0x0f,
-  ]);
-
-  const decipher = crypto.createDecipheriv("aes-128-cbc", key, iv);
-
-  let decrypted = decipher.update(encText, "hex", "utf8");
-
-  decrypted += decipher.final("utf8");
-
-  return decrypted;
-}
-
-
-/* =========================================================
-   💳 INIT PAYMENT
-========================================================= */
-
 router.post("/ccavenue-init", async (req, res) => {
   try {
     const { plan, email } = req.body;
 
     if (!plan || !email) {
-      return res.status(400).json({
-        message: "Missing plan or email",
-      });
+      return res.status(400).json({ message: "Missing plan or email" });
     }
 
-    /* ================= CHECK IF PAYMENT ALREADY SUCCESS ================= */
+    // DEMO: Create a payments record and immediately mark it as success
+    const orderId = "DEMO-ORD-" + Date.now();
+    const amount = "0.00"; // Free in demo
 
+    // Ensure payments table exists
+    await db.promise().query(`
+      CREATE TABLE IF NOT EXISTS payments (
+        id int NOT NULL AUTO_INCREMENT,
+        order_id varchar(100) DEFAULT NULL,
+        email varchar(255) DEFAULT NULL,
+        plan varchar(50) DEFAULT NULL,
+        amount decimal(10,2) DEFAULT NULL,
+        status varchar(50) DEFAULT 'Pending',
+        created_at timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    `);
+
+    // Check if already has a successful payment
     const [existing] = await db.promise().query(
-      `SELECT * FROM payments
-       WHERE email=? AND status='Success'
-       LIMIT 1`,
-      [email],
+      `SELECT * FROM payments WHERE email=? AND status='Success' LIMIT 1`,
+      [email]
     );
 
     if (existing.length > 0) {
-      return res.status(400).json({
-        message: "Payment already completed",
+      // Already paid — redirect directly
+      return res.json({
+        demo: true,
+        message: "Payment already completed (demo)",
+        redirectUrl: `${BASE_URL}/payment-result?status=success`,
       });
     }
 
-    /* ================= CHECK IF PENDING EXISTS ================= */
-
-    const [pending] = await db.promise().query(
-      `SELECT * FROM payments
-      WHERE email=? 
-AND status='Pending'
-AND created_at > NOW() - INTERVAL 30 MINUTE
-       LIMIT 1`,
-      [email],
-    );
-
-   if (pending.length > 0) {
-     /* Reuse same order instead of blocking */
-     const orderId = pending[0].order_id;
-     const amount = pending[0].amount;
-
-     const payload =
-       "merchant_id=" +
-       MERCHANT_ID +
-       "&order_id=" +
-       orderId +
-       "&currency=INR" +
-       "&amount=" +
-       amount +
-       "&redirect_url=" +
-       BASE_URL +
-       "/api/payment/ccavenue-success" +
-       "&cancel_url=" +
-       BASE_URL +
-       "/api/payment/ccavenue-cancel" +
-       "&language=EN" +
-       "&billing_email=" +
-       email;
-
-     const encRequest = encrypt(payload);
-
-     return res.json({
-       ccUrl: CCAVENUE_URL,
-       encRequest,
-       accessCode: ACCESS_CODE,
-     });
-   }
-    /* ================= CREATE NEW ORDER ================= */
-
-    const orderId = "ORD" + Date.now();
-    const amount = plan === "premium" ? "2.00" : "1.00";
-
+    // Insert and mark as success immediately
     await db.promise().query(
-      `INSERT INTO payments
-       (order_id,email,plan,amount,status)
-       VALUES (?,?,?,?,?)`,
-      [orderId, email, plan, amount, "Pending"],
+      `INSERT INTO payments (order_id, email, plan, amount, status) VALUES (?,?,?,?,?)`,
+      [orderId, email, plan, amount, "Success"]
     );
 
-    const payload =
-      "merchant_id=" +
-      MERCHANT_ID +
-      "&order_id=" +
-      orderId +
-      "&currency=INR" +
-      "&amount=" +
-      amount +
-      "&redirect_url=" +
-      BASE_URL +
-      "/api/payment/ccavenue-success" +
-      "&cancel_url=" +
-      BASE_URL +
-      "/api/payment/ccavenue-cancel" +
-      "&language=EN" +
-      "&billing_email=" +
-      email;
-
-    const encRequest = encrypt(payload);
-
+    // Return demo redirect (no CCAvenue form needed)
     res.json({
-      ccUrl: CCAVENUE_URL,
-      encRequest,
-      accessCode: ACCESS_CODE,
+      demo: true,
+      message: "Payment auto-approved (demo mode)",
+      redirectUrl: `${BASE_URL}/payment-result?status=success`,
     });
   } catch (err) {
-    console.error("Payment Init Error:", err);
-
-    res.status(500).json({
-      message: "Payment init failed",
-      error: err.message,
-    });
+    console.error("Demo Payment Init Error:", err);
+    res.status(500).json({ message: "Payment init failed", error: err.message });
   }
 });
 
 /* =========================================================
-   ✅ SUCCESS CALLBACK
+   ✅ SUCCESS CALLBACK — DEMO STUB
 ========================================================= */
-
-
-/* ================= SUCCESS CALLBACK ================= */
-
-// router.post(
-//   "/ccavenue-success",
-//   express.urlencoded({ extended: false }),
-//   async (req, res) => {
-//     try {
-//       const decrypted = decrypt(req.body.encResp);
-//       const data = qs.parse(decrypted);
-//       const orderId = data.order_id;
-
-//       /* ---------- SUCCESS ---------- */
-//       if (data.order_status === "Success") {
-//         await db.promise().query(
-//           "UPDATE payments SET status='Success' WHERE order_id=?",
-//           [orderId]
-//         );
-
-//         res.set({
-//           "Cache-Control": "no-store, no-cache, must-revalidate, private",
-//         });
-
-//         // return res.redirect(
-//         //   303,
-//         //   `${BASE_URL}/register/step/6?payment=success`
-//         // );
-//         return res.redirect(303, `${BASE_URL}/payment-result?status=success`);
-//       }
-
-//       /* ---------- FAILED (PUT IT HERE) ---------- */
-
-//       await db.promise().query(
-//         "UPDATE payments SET status='Failed' WHERE order_id=?",
-//         [orderId]
-//       );
-
-//       res.set({
-//         "Cache-Control": "no-store, no-cache, must-revalidate, private",
-//       });
-
-//       // return res.redirect(
-//       //   303,
-//       //   `${BASE_URL}/register/step/6?payment=failed`
-//       // );
-
-//       return res.redirect(303, `${BASE_URL}/payment-result?status=failed`);
-
-//     } catch (err) {
-//       console.error("Success Callback Error:", err);
-
-//       res.set({
-//         "Cache-Control": "no-store, no-cache, must-revalidate, private",
-//       });
-
-//       // return res.redirect(
-//       //   303,
-//       //   `${BASE_URL}/register/step/6?payment=failed`
-//       // );
-//       return res.redirect(303, `${BASE_URL}/payment-result?status=failed`);
-//     }
-//   }
-// );
-
-
-router.all(
-  "/ccavenue-success",
-  express.urlencoded({ extended: false }),
-  async (req, res) => {
-    try {
-      const encResp =
-        req.body?.encResp ||
-        req.query?.encResp ||
-        req.body?.encresp ||
-        req.query?.encresp;
-
-      if (!encResp) {
-        console.error("❌ No encResp received");
-        return res.redirect(`${BASE_URL}/payment-result?status=failed`);
-      }
-
-      const decrypted = decrypt(encResp);
-      const data = qs.parse(decrypted);
-
-      console.log("CCAvenue Response:", data);
-
-      const orderId = data.order_id;
-
-      if (data.order_status === "Success") {
-        await db
-          .promise()
-          .query("UPDATE payments SET status='Success' WHERE order_id=?", [
-            orderId,
-          ]);
-
-        return res.redirect(303, `${BASE_URL}/payment-result?status=success`);
-      }
-
-      await db
-        .promise()
-        .query("UPDATE payments SET status='Failed' WHERE order_id=?", [
-          orderId,
-        ]);
-
-      return res.redirect(303, `${BASE_URL}/payment-result?status=failed`);
-    } catch (err) {
-      console.error("Callback Error:", err);
-
-      return res.redirect(`${BASE_URL}/payment-result?status=failed`);
-    }
-  },
-);
-
+router.all("/ccavenue-success", (req, res) => {
+  res.redirect(303, `${BASE_URL}/payment-result?status=success`);
+});
 
 /* =========================================================
-   🔎 VERIFY PAYMENT
+   ❌ CANCEL CALLBACK — DEMO STUB
 ========================================================= */
+router.all("/ccavenue-cancel", (req, res) => {
+  res.set({ "Cache-Control": "no-store" });
+  res.redirect(303, `${BASE_URL}/register/step/6?payment=failed`);
+});
 
+/* =========================================================
+   🔎 VERIFY PAYMENT — DEMO: Always return valid
+========================================================= */
 router.get("/verify", async (req, res) => {
   try {
     const { email } = req.query;
 
     if (!email) {
-      return res.json({ valid: false });
+      return res.json({ valid: true, plan: "basic", demo: true });
     }
 
-    /* ---------- SUCCESS ---------- */
+    // Check if there's a real demo payment record
     const [success] = await db.promise().query(
-      `SELECT * FROM payments
-       WHERE email=? AND status='Success'
-       ORDER BY id DESC
-       LIMIT 1`,
-      [email],
+      `SELECT * FROM payments WHERE email=? AND status='Success' ORDER BY id DESC LIMIT 1`,
+      [email]
     );
 
     if (success.length > 0) {
-      return res.json({
-        valid: true,
-        plan: success[0].plan,
-      });
+      return res.json({ valid: true, plan: success[0].plan, demo: true });
     }
 
-    /* ---------- PENDING ---------- */
-    const [pending] = await db.promise().query(
-      `SELECT * FROM payments
-       WHERE email=? AND status='Pending'
-       ORDER BY id DESC
-       LIMIT 1`,
-      [email],
-    );
-
-    if (pending.length > 0) {
-      return res.json({
-        valid: false,
-        pending: true,
-      });
-    }
-
-    /* ---------- NONE ---------- */
-    return res.json({
-      valid: false,
-      pending: false,
-    });
+    // DEMO: Even without a record, return valid
+    return res.json({ valid: true, plan: "basic", demo: true });
   } catch (err) {
     console.error("Verify Error:", err);
-
-    res.status(500).json({
-      valid: false,
-    });
+    // DEMO: Always return valid
+    return res.json({ valid: true, plan: "basic", demo: true });
   }
 });
 
 /* =========================================================
-   📊 ADMIN — PAYMENT LIST WITH MATRIID
+   📊 ADMIN — PAYMENT LIST (still works for demo records)
 ========================================================= */
-
 router.get("/admin/payments", async (req, res) => {
   try {
+    // Ensure payments table exists
+    await db.promise().query(`
+      CREATE TABLE IF NOT EXISTS payments (
+        id int NOT NULL AUTO_INCREMENT,
+        order_id varchar(100) DEFAULT NULL,
+        email varchar(255) DEFAULT NULL,
+        plan varchar(50) DEFAULT NULL,
+        amount decimal(10,2) DEFAULT NULL,
+        status varchar(50) DEFAULT 'Pending',
+        created_at timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    `);
+
     const [rows] = await db.promise().query(`
       SELECT 
         p.order_id,
@@ -380,8 +147,7 @@ router.get("/admin/payments", async (req, res) => {
         r.MatriID,
         r.Name
       FROM payments p
-      LEFT JOIN register r
-        ON p.email = r.ConfirmEmail
+      LEFT JOIN register r ON p.email = r.ConfirmEmail
       ORDER BY p.id DESC
     `);
 
@@ -390,24 +156,6 @@ router.get("/admin/payments", async (req, res) => {
     console.error(err);
     res.status(500).json([]);
   }
-});
-
-
-
-
-/* =========================================================
-   ❌ CANCEL CALLBACK
-========================================================= */
-
-
-// router.all("/ccavenue-cancel", (req, res) => {
-//   res.redirect(`${BASE_URL}/register/step/6?payment=failed`);
-// });
-
-router.all("/ccavenue-cancel", (req, res) => {
-  res.set({ "Cache-Control": "no-store" });
-
-  res.redirect(303, `${BASE_URL}/register/step/6?payment=failed`);
 });
 
 export default router;

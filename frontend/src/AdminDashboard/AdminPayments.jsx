@@ -128,8 +128,8 @@
 //   );
 // }
 
-import { useEffect, useState } from "react";
 import axios from "axios";
+import { useEffect, useState } from "react";
 
 export default function AdminPayments() {
   const [payments, setPayments] = useState([]);
@@ -236,6 +236,13 @@ export default function AdminPayments() {
   return (
     <div className="p-4 md:p-8 bg-gray-50 min-h-screen">
       <div className="max-w-7xl mx-auto">
+        {/* DEMO BANNER */}
+        <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-center">
+          <span className="text-amber-700 text-sm font-semibold">
+            🎯 DEMO MODE — All payments shown below are simulated. No real transactions.
+          </span>
+        </div>
+
         {/* HEADER & TOTAL CARD */}
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-6">
           <div>

@@ -254,7 +254,7 @@ import Step8 from "./Step8";
 import Step9 from "./Step9";
 
 import Step12 from "./Step12";
-// import Step11PlanSelect from "./Step11PlanSelect";
+// DEMO: Step11Payment is now a free plan selector (no real payment)
 import Step11Payment from "./Step11Payment";
 
 const STORAGE_KEY = "multiStepRegistration_form_v1";

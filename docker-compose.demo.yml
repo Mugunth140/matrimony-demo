@@ -1,0 +1,93 @@
+# =============================================================================
+# DEMO DOCKER COMPOSE — Runs alongside production with zero conflicts
+# Usage: docker compose -p matrimony-demo -f docker-compose.demo.yml up -d
+# =============================================================================
+# Port mapping (avoids clashing with production):
+#   Production: MySQL 3306, Backend 5000, Frontend 80/443
+#   Demo:       MySQL 3307, Backend 5001, Frontend 3080
+# =============================================================================
+
+name: matrimony-demo
+
+services:
+  # ─── Demo MySQL Database ────────────────────────────────────────────
+  demo-db:
+    image: mysql:8.0
+    container_name: demo-matrimony-mysql
+    restart: always
+    command: >-
+      --innodb-page-size=32K
+      --innodb-default-row-format=DYNAMIC
+      --innodb-strict-mode=OFF
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-demo_root_password_2025}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-demo_matrimony}
+      MYSQL_USER: ${MYSQL_USER:-demo_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-demo_secure_password_2025}
+    volumes:
+      - ${MYSQL_DATA_DIR:-./.data/demo-mysql}:/var/lib/mysql
+      - ./backend/schema/schema.sql:/docker-entrypoint-initdb.d/00_schema.sql:ro
+      - ./backend/schema/dump.sql:/docker-entrypoint-initdb.d/01_dump.sql:ro
+      - ./backend/schema/device_tokens.sql:/docker-entrypoint-initdb.d/02_device_tokens.sql:ro
+      - ./backend/schema/demo_seed.sql:/docker-entrypoint-initdb.d/03_demo_seed.sql:ro
+    networks:
+      - demo-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${MYSQL_ROOT_PASSWORD:-demo_root_password_2025}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  # ─── Demo Backend API ───────────────────────────────────────────────
+  demo-backend:
+    build:
+      context: ./backend
+    container_name: demo-matrimony-backend
+    restart: always
+    ports:
+      - "5001:5000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DB_HOST: demo-db
+      DB_USER: ${MYSQL_USER:-demo_user}
+      DB_PASS: ${MYSQL_PASSWORD:-demo_secure_password_2025}
+      DB_NAME: ${MYSQL_DATABASE:-demo_matrimony}
+      API_BASE_URL: ${API_BASE_URL:-https://demo.sriangalammanmatrimony.com}
+      BASE_URL: ${BASE_URL:-https://demo.sriangalammanmatrimony.com}
+    depends_on:
+      demo-db:
+        condition: service_healthy
+    networks:
+      - demo-network
+    volumes:
+      - ./backend/gallery:/app/gallery
+      - ./backend/kundli:/app/kundli
+      - ./backend/uploads:/app/uploads
+
+  # ─── Demo Frontend (Nginx) ─────────────────────────────────────────
+  demo-frontend:
+    build:
+      context: ./frontend
+      args:
+        REACT_APP_API_BASE: ${REACT_APP_API_BASE:-}
+    container_name: demo-matrimony-frontend
+    restart: always
+    ports:
+      - "3080:80"
+    environment:
+      BASE_URL: /api
+      API_BASE_URL: /api
+    depends_on:
+      - demo-backend
+    networks:
+      - demo-network
+
+networks:
+  demo-network:
+    name: demo-matrimony-network
+    driver: bridge

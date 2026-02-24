@@ -1,7 +1,9 @@
+// =============================================================================
+// DEMO MODE — Payment disabled. This is a free plan selector.
+// =============================================================================
 
-
-import axios from "axios";
-import { useEffect, useState } from "react";
+import { Crown, Star } from "lucide-react";
+import { useState } from "react";
 
 export default function Step11Payment({
   nextStep,
@@ -9,176 +11,105 @@ export default function Step11Payment({
   formData,
   setFormData,
 }) {
-  const [loading, setLoading] = useState(false);
   const [plan, setPlan] = useState(formData.plan || "basic");
 
-  // Load Razorpay script once
-  useEffect(() => {
-    const loadRazorpay = () => {
-      return new Promise((resolve) => {
-        if (window.Razorpay) {
-          resolve(true);
-          return;
-        }
-        const script = document.createElement("script");
-        script.src = "https://checkout.razorpay.com/v1/checkout.js";
-        script.onload = () => resolve(true);
-        script.onerror = () => resolve(false);
-        document.body.appendChild(script);
-      });
+  const handleContinue = () => {
+    // DEMO: No payment required — just select plan and proceed
+    const updated = {
+      ...formData,
+      plan,
+      paymentDone: true, // Always true in demo
     };
-    loadRazorpay();
-  }, []);
-
-  const handlePayment = async () => {
-    if (!window.Razorpay) {
-      alert("Razorpay SDK not loaded. Please try again.");
-      return;
-    }
-
-    try {
-      setLoading(true);
-
-      // Create order on backend
-      const res = await axios.post(
-        `${process.env.REACT_APP_API_BASE || ""}/api/payment/create-order`,
-        {
-          plan,
-          email: formData.email,
-        }
-      );
-
-      const { key, orderId, amount, currency } = res.data;
-
-      const options = {
-        key,
-        amount: amount * 100,
-        currency,
-        name: "Sri Angalamman Matrimony",
-        description: `${plan} plan payment`,
-        order_id: orderId,
-        modal: {
-          ondismiss: function () {
-            console.log("Payment modal closed");
-          },
-          escape: false,
-          backdropclose: false,
-        },
-        retry: {
-          enabled: true,
-          max_count: 3,
-        },
-        handler: async function (response) {
-          try {
-            // Send user details for MatriID generation
-            const verifyRes = await axios.post(
-              `${process.env.REACT_APP_API_BASE || ""}/api/payment/verify`,
-              {
-                ...response,
-                email: formData.email,
-                plan,
-                // Pass user details for MatriID generation
-                occupation: formData.occupation,
-                maritalStatus: formData.maritalStatus,
-                gender: formData.gender,
-              }
-            );
-
-            if (verifyRes.data.success) {
-              alert("✅ Payment Successful!");
-
-              // Get MatriID from payment verification response
-              const matriId = verifyRes.data.matriId;
-
-              // create a snapshot with the chosen plan and generated MatriID
-              const updated = { 
-                ...formData, 
-                plan, 
-                paymentDone: true,
-                matriId: matriId,  // ✅ Store generated MatriID
-              };
-
-              // update parent state immediately
-              setFormData(updated);
-
-              // pass the snapshot to nextStep so parent merges same object
-              nextStep(updated);
-            } else {
-              alert("❌ Payment verification failed!");
-            }
-          } catch (e) {
-            console.error("verification error:", e);
-            alert("❌ Payment verification error");
-          }
-        },
-        prefill: {
-          name: formData.fname,
-          email: formData.email,
-          contact: formData.mobile,
-        },
-        theme: { color: "#e11d48" },
-      };
-
-      const rzp = new window.Razorpay(options);
-      
-      // Handle payment failure
-      rzp.on("payment.failed", function (response) {
-        console.error("Payment failed:", response.error);
-        alert(`Payment failed: ${response.error.description}`);
-      });
-      
-      rzp.open();
-    } catch (err) {
-      console.error(err);
-      alert("Payment initialization failed!");
-    } finally {
-      setLoading(false);
-    }
+    setFormData(updated);
+    nextStep(updated);
   };
 
   return (
     <div className="max-w-lg mx-auto mt-12 bg-white shadow-lg rounded-2xl p-8 border text-center">
-      <h3 className="text-2xl font-semibold mb-6 text-gray-800">
-         Choose Your Plan
+      {/* Demo badge */}
+      <div className="mb-4 inline-block px-3 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-full">
+        🎯 DEMO MODE — No Payment Required
+      </div>
+
+      <h3 className="text-2xl font-semibold mb-2 text-gray-800">
+        Choose Your Plan
       </h3>
+      <p className="text-gray-500 mb-6 text-sm">
+        Select a membership plan (free in demo)
+      </p>
 
       <div className="grid grid-cols-2 gap-6 mb-8">
+        {/* Basic Plan */}
         <div
           onClick={() => setPlan("basic")}
-          className={`p-6 rounded-xl border cursor-pointer ${
-            plan === "basic" ? "border-rose-500 bg-rose-50" : "border-gray-200"
+          className={`p-6 rounded-xl border-2 cursor-pointer transition-all duration-200 ${
+            plan === "basic"
+              ? "border-rose-500 bg-rose-50 shadow-md"
+              : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
           }`}
         >
-          <h4 className="font-bold text-lg mb-2 text-rose-700">Basic Plan</h4>
-          <p className="text-gray-700">₹50 - View limited profiles</p>
+          <div className="flex justify-center mb-3">
+            <Star
+              size={32}
+              className={plan === "basic" ? "text-rose-500" : "text-gray-400"}
+            />
+          </div>
+          <h4 className="font-bold text-lg mb-2 text-gray-800">Basic Plan</h4>
+          <p className="text-gray-600 text-sm">View limited profiles</p>
+          <div className="mt-3">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+              Free in Demo
+            </span>
+          </div>
         </div>
 
+        {/* Premium Plan */}
         <div
           onClick={() => setPlan("premium")}
-          className={`p-6 rounded-xl border cursor-pointer ${
+          className={`p-6 rounded-xl border-2 cursor-pointer transition-all duration-200 ${
             plan === "premium"
-              ? "border-rose-500 bg-rose-50"
-              : "border-gray-200"
+              ? "border-amber-500 bg-amber-50 shadow-md"
+              : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
           }`}
         >
-          <h4 className="font-bold text-lg mb-2 text-rose-700">Premium Plan</h4>
-          <p className="text-gray-700">₹100 - View all profiles</p>
+          <div className="flex justify-center mb-3">
+            <Crown
+              size={32}
+              className={plan === "premium" ? "text-amber-500" : "text-gray-400"}
+            />
+          </div>
+          <h4 className="font-bold text-lg mb-2 text-gray-800">Premium Plan</h4>
+          <p className="text-gray-600 text-sm">View all profiles</p>
+          <div className="mt-3">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
+              Free in Demo
+            </span>
+          </div>
         </div>
+      </div>
+
+      {/* Selected plan indicator */}
+      <div className="mb-6 p-3 bg-gray-50 rounded-lg">
+        <p className="text-sm text-gray-600">
+          Selected:{" "}
+          <span className={`font-bold ${plan === "premium" ? "text-amber-600" : "text-rose-600"}`}>
+            {plan.charAt(0).toUpperCase() + plan.slice(1)}
+          </span>
+        </p>
       </div>
 
       <div className="flex justify-center gap-4">
         <button
           onClick={() => prevStep({ plan })}
-          className="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400"
+          className="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition font-medium"
         >
           ← Back
         </button>
         <button
-          onClick={handlePayment}
-          disabled={loading}
-          className="px-6 py-2 bg-gradient-to-r from-pink-600 to-yellow-500 text-white rounded-lg shadow hover:scale-105 transition"
+          onClick={handleContinue}
+          className="px-6 py-2.5 bg-gradient-to-r from-rose-500 to-rose-600 text-white rounded-lg shadow hover:from-rose-600 hover:to-rose-700 transition font-medium"
         >
-          {loading ? "Processing..." : "Proceed to Pay"}
+          Continue →
         </button>
       </div>
     </div>

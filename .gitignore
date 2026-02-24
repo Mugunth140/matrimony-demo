@@ -1,6 +1,10 @@
-# Environment files (contain secrets)
-.env
-.env.*
+# Environment files
+# NOTE: .env is tracked in this DEMO repo (contains demo-safe values only).
+# Do NOT add production credentials to .env in this repo!
+.env.production
+.env.local
+.env.*.local
+!.env
 !.env.sample
 !.env.*.sample
 

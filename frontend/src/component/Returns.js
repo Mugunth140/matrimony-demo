@@ -24,7 +24,6 @@
 // };
 // export default Returns;
 
-import React from "react";
 
 const Returns = () => {
   return (
@@ -73,30 +72,20 @@ const Returns = () => {
             "
           >
             <p>
-              We do not entertain{" "}
               <strong className="text-pink-400">
-                Return, Refund, or Cancellation
+                🎯 DEMO MODE
               </strong>{" "}
-              under any circumstances.
+              — All features are free. No real payments are processed in this demo instance.
             </p>
 
             <p>
-              All payments made are{" "}
+              In the production version, all payments are{" "}
               <strong className="text-pink-400">non-refundable</strong> and{" "}
-              <strong className="text-pink-400">non-transferable</strong> in all
-              cases.
+              <strong className="text-pink-400">non-transferable</strong>.
             </p>
 
             <p>
-              Users are requested to review all entered information carefully
-              before confirming any payment or subscription. Once processed, the
-              payment cannot be reversed or adjusted under any situation.
-            </p>
-
-            <p>
-              In case of any technical issues during payment, members are
-              advised to contact our support team with transaction details.
-              Resolution will be handled at our sole discretion.
+              This is a demonstration environment. No financial transactions take place here.
             </p>
 
             <p>
