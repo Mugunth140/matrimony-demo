@@ -49,7 +49,7 @@ const Privacy = () => {
             <p>
               This website is operated and owned by{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>
               . This Privacy Policy explains how we collect, use, and protect
               your personal information. It forms part of our{" "}
@@ -59,7 +59,7 @@ const Privacy = () => {
             <p>
               When a user registers on{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>
               , they must provide required information such as name, contact
               details, and email address. You are responsible for maintaining
@@ -67,7 +67,7 @@ const Privacy = () => {
               passwords and any financial information (such as debit or credit
               card details).{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>{" "}
               is not liable for misuse or loss of data caused by user
               negligence.
@@ -83,7 +83,7 @@ const Privacy = () => {
             <p>
               Unless explicit consent is provided,{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>{" "}
               does not sell, rent, or disclose your personal data to third
               parties. Any contact information you choose to share publicly
@@ -106,7 +106,7 @@ const Privacy = () => {
             <p>
               While we strive for accuracy and transparency,{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>{" "}
               cannot be held responsible for errors or third-party content.
               Users should exercise discretion when sharing personal or

@@ -91,7 +91,7 @@ const Returns = () => {
             <p>
               By continuing to use{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>
               , you acknowledge and agree to the above terms regarding payments,
               cancellations, and refunds.

@@ -21,7 +21,7 @@ export default function Settings() {
 
   const [profileForm, setProfileForm] = useState({
     username: currentUser?.username || "",
-    email: currentUser?.email || "admin@sriangalamman.com",
+    email: currentUser?.email || "admin@dreammatrimony.com",
     phone: currentUser?.phone || "",
   });
 
@@ -39,7 +39,7 @@ export default function Settings() {
   });
 
   const [siteSettings, setSiteSettings] = useState({
-    siteName: "SriAngalamman Matrimony",
+    siteName: "Dream Matrimony",
     registrationEnabled: true,
     maintenanceMode: false,
     maxPhotosPerUser: 5,

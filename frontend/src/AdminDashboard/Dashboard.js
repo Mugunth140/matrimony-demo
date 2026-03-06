@@ -418,8 +418,8 @@ export default function DashboardLayout() {
           sticky top-0 z-40"
         >
           <img
-            src="https://sriangalammanmatrimony.com/images/logo.png"
-            alt="SriAngalamman"
+            src="/logo.png"
+            alt="Dream Matrimony"
             className="h-10"
             onError={(e) => {
               e.target.onerror = null;

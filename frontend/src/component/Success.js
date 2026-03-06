@@ -1,4 +1,3 @@
-import React from "react";
 
 export const Success = () => {
   return (
@@ -13,7 +12,7 @@ export const Success = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div className="bg-white p-8 rounded-xl shadow-lg">
               <p className="text-gray-600 italic">
-                "We found our perfect match on Sriangalamman! The platform is so
+                "We found our perfect match on Dream Matrimony! The platform is so
                 easy to use and the profiles are genuine. Thank you for helping
                 us find each other."
               </p>
@@ -32,7 +31,7 @@ export const Success = () => {
 
             <div className="bg-white p-8 rounded-xl shadow-lg">
               <p className="text-gray-600 italic">
-                "Thank you, Sriangalamman, for bringing us together. We couldn't
+                "Thank you, Dream Matrimony, for bringing us together. We couldn't
                 have asked for a better partner. Highly recommended for anyone
                 serious about finding a life partner."
               </p>
@@ -52,7 +51,7 @@ export const Success = () => {
             <div className="bg-white p-8 rounded-xl shadow-lg">
               <p className="text-gray-600 italic">
                 "Our families are so happy with our match, and it was all
-                possible because of Sriangalamman. The verification process gave
+                possible because of Dream Matrimony. The verification process gave
                 us a lot of confidence."
               </p>
               <div className="flex items-center mt-6">

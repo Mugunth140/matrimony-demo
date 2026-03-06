@@ -34,7 +34,7 @@ export default function About1() {
           >
             Welcome to{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-700 via-rose-600 to-red-600">
-              Sriangalamman Matrimony
+              Dream Matrimony
             </span>
           </h2>
 
@@ -96,10 +96,9 @@ export default function About1() {
 
           <div data-aos="fade-right" className="w-full md:w-2/3">
             <p className="mb-4 text-gray-800">
-              <span className="font-semibold">Sri Angalamman Manamalai</span>{" "}
-              was founded on the joyful occasion of my 60th birthday and has
-              been successfully serving the community for the past five and a
-              half years.
+              <span className="font-semibold">Dream Matrimony</span>{" "}
+              was founded with a commitment to connect families and help
+              individuals find their perfect life partners.
             </p>
 
             <p className="mb-4 text-gray-800 leading-relaxed">
@@ -111,7 +110,7 @@ export default function About1() {
             <p className="mb-4 text-gray-800 leading-relaxed">
               With a strong foundation of trust and transparency, we have
               proudly facilitated over{" "}
-              <span className="font-semibold">8,600 successful marriages</span>,
+              <span className="font-semibold">thousands of successful unions</span>,
               without expectations or hidden commitments.
             </p>
 
@@ -124,7 +123,7 @@ export default function About1() {
               to="/about"
               data-aos="zoom-in"
               className="inline-block bg-gradient-to-r from-pink-700 to-rose-600 text-white font-semibold px-6 py-3 rounded-full shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300"
-              aria-label="Read more about Sri Angalamman Manamalai"
+              aria-label="Read more about Dream Matrimony"
             >
               Read More
             </Link>

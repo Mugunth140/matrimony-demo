@@ -23,7 +23,7 @@ export default function SuccessStories() {
       image:
         "https://www.focuzstudios.in/wp-content/uploads/2017/11/the-hindu-tamil-wedding-photographers-focuz-studios4.jpg",
       description:
-        "From a simple message to an everlasting bond. Sriangalamman helped us find our soulmate.",
+        "From a simple message to an everlasting bond. Dream Matrimony helped us find our soulmate.",
     },
     {
       id: 3,
@@ -33,7 +33,7 @@ export default function SuccessStories() {
       image:
         "https://www.focuzstudios.in/wp-content/uploads/2017/11/candid-photographers-in-trichy-tiruchirappalli-focuz-studios26.jpg",
       description:
-        "It was a perfect match! We’re thankful to Sriangalamman for helping us meet each other.",
+        "It was a perfect match! We’re thankful to Dream Matrimony for helping us meet each other.",
     },
     {
       id: 4,
@@ -43,7 +43,7 @@ export default function SuccessStories() {
       image:
         "https://www.focuzstudios.in/wp-content/uploads/2017/11/tamil-hindu-wedding-photography-15.jpg",
       description:
-        "A beautiful beginning — Sriangalamman made introductions smooth and genuine.",
+        "A beautiful beginning — Dream Matrimony made introductions smooth and genuine.",
     },
     {
       id: 5,

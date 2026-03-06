@@ -3,7 +3,6 @@
 // src/component/Footer.js
 import { Heart, Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
-import logo from "./logo.png";
 
 export default function Footer() {
   return (
@@ -15,7 +14,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Heart size={22} />
-              <h3 className="font-bold text-lg">Sri Angalamman Matrimony</h3>
+              <h3 className="font-bold text-lg">Dream Matrimony</h3>
             </div>
             <p className="text-sm text-white/90 max-w-xs leading-relaxed">
               Connecting hearts and building families with tradition and trust.
@@ -88,18 +87,17 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-white/90">
               <li className="flex items-start gap-2">
                 <Mail size={16} className="mt-1 flex-shrink-0" />
-                <span>sriangalammanspsk2020@gmail.com</span>
+                <span>support@dreammatrimony.com</span>
               </li>
               <li className="flex items-start gap-2">
                 <Phone size={16} className="mt-1 flex-shrink-0" />
-                <span>9443946541, 70104 59106</span>
+                <span>+91 98765 43210</span>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin size={16} className="mt-1 flex-shrink-0" />
                 <span>
-                  Sri Angalamman Matrimony, 108 Anna Street, Near SPS
-                  Documentation Office, Sivagiri, Erode (DT), Tamil Nadu -
-                  638109.
+                  Dream Matrimony, 123 Main Street,
+                  Chennai, Tamil Nadu - 600001.
                 </span>
               </li>
             </ul>
@@ -117,7 +115,7 @@ export default function Footer() {
         {/* Divider and Bottom Bar */}
         <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-white/80 text-center">
-            © {new Date().getFullYear()} Sri Angalamman Matrimony. All rights
+            © {new Date().getFullYear()} Dream Matrimony. All rights
             reserved.
           </p>
 

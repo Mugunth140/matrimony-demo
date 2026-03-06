@@ -103,15 +103,13 @@ export default function ContactUs() {
               title: "Address",
               text: (
                 <>
-                  Sri Angalamman Matrimony,
+                  Dream Matrimony,
                   <br />
-                  108, Anna Street,
+                  123, Main Street,
                   <br />
-                  Near SPS Documentation Office,
+                  Chennai,
                   <br />
-                  Sivagiri, Erode (DT),
-                  <br />
-                  Tamil Nadu – 638109
+                  Tamil Nadu – 600001
                 </>
               ),
             },
@@ -120,9 +118,7 @@ export default function ContactUs() {
               title: "Call Us",
               text: (
                 <>
-                  94439 46541
-                  <br />
-                  70104 59106
+                  +91 98765 43210
                   <br />
                   <span className="text-sm opacity-75">WhatsApp Available</span>
                 </>
@@ -131,7 +127,7 @@ export default function ContactUs() {
             {
               icon: <Mail className="w-7 h-7 text-[#b24b63]" />,
               title: "Email",
-              text: <>sriangalammanspsk2020@gmail.com</>,
+              text: <>support@dreammatrimony.com</>,
             },
           ].map((item, i) => (
             <div

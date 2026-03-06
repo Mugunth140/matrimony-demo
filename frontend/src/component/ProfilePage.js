@@ -1,6 +1,6 @@
 import { PencilSquareIcon } from "@heroicons/react/24/solid";
 import axios from "axios";
-import { useEffect, useState, useSearchParams } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import noPhoto from "./nophoto.jpg";
 
@@ -1054,7 +1054,7 @@ export default function ProfilePage({
                 {/* Watermark Text */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <span className="text-white text-3xl md:text-4xl font-bold tracking-widest rotate-[-25deg] opacity-30 select-none">
-                    Sri Angalamman Matrimony
+                    Dream Matrimony
                   </span>
                 </div>
               </div>

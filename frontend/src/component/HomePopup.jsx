@@ -61,8 +61,11 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 export default function HomePopup() {
-  const [open, setOpen] = useState(false);
-  const location = useLocation();
+  return null;
+
+  // Original popup disabled for demo
+  const [open, setOpen] = useState(false); // eslint-disable-line
+  const location = useLocation(); // eslint-disable-line
 
   // 🔁 Clear popup flag ONLY if Home page is refreshed
   useEffect(() => {

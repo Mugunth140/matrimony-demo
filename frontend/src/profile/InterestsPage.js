@@ -491,7 +491,7 @@ export default function InterestsPage() {
                         alt={name}
                         className="w-16 h-16 rounded-full object-cover ring-2 ring-green-200"
                         onError={(e) => {
-                          e.currentTarget.src = "https://sriangalammanmatrimony.com/photoprocess.php?image=images/nophoto.jpg&square=200";
+                          e.currentTarget.src = "/nophoto.jpg";
                         }}
                       />
                     ) : (

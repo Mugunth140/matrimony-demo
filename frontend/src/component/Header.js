@@ -1,7 +1,6 @@
-import { Bell, ChevronDown, Heart, Menu, Search, UserCircle, Users, X } from "lucide-react";
+import { Bell, ChevronDown, Heart, Menu, Search, Users, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import logo from "./logo.png";
 import noPhoto from "./nophoto.jpg";
 
 
@@ -243,14 +242,15 @@ export default function Header({ user, setUser }) {
           onClick={handleLinkClick}
           className="flex items-center gap-3 flex-shrink-0 z-10"
         >
-          
-          <img
-            src={logo}
-            className={`h-14 ${
-              !scrolled && isTransparentPage ? "md:drop-shadow-lg" : ""
+          <span
+            className={`text-xl font-bold tracking-tight ${
+              !scrolled && isTransparentPage
+                ? "md:text-white md:drop-shadow-lg"
+                : "text-gray-900"
             }`}
-            alt="Sri Angalamman Matrimony Logo"
-          />
+          >
+            Dream Matrimony
+          </span>
         </Link>
 
         {/* Desktop Links - Centered absolutely for logged-in users */}
@@ -511,11 +511,7 @@ export default function Header({ user, setUser }) {
             onClick={handleLinkClick}
             className="flex items-center gap-3"
           >
-            <img
-              src={logo}
-              alt="logo"
-              className="h-14"
-            />
+          Dream Matrimony
           </Link>
           <button onClick={() => setMobileOpen(false)} className="text-black">
             <X size={28} />

@@ -328,7 +328,7 @@ export default function ChatPage() {
            " " + date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   };
 
-  const fallbackImg = "https://sriangalammanmatrimony.com/photoprocess.php?image=images/nophoto.jpg&square=200";
+  const fallbackImg = "/nophoto.jpg";
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 to-amber-50 pt-20 font-display">

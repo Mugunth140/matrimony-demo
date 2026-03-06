@@ -4,7 +4,7 @@ import { HelpCircle } from "lucide-react";
 const FAQ_DATA = [
   {
     id: 1,
-    q: "How can I register on sriangalammanmatrimony.com?",
+    q: "How can I register on dreammatrimony.com?",
     a: "Registering is simple. You can use the Quick Registration form or the full 3-page registration form available on the site.",
   },
   {

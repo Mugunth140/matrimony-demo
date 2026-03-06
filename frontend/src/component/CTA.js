@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom"; // ✅ CORRECT IMPORT
 
 const CTA = () => {
@@ -12,7 +11,7 @@ const CTA = () => {
         <p className="text-xl max-w-2xl mx-auto mb-10 text-[#4E342E] opacity-90">
           Join thousands of families who have found blessed unions through{" "}
           <span className="font-semibold text-[#C2185B]">
-            Sri Angalamman Matrimony
+            Dream Matrimony
           </span>
         </p>
 

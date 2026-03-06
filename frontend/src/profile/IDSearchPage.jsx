@@ -178,7 +178,7 @@
 //                   onError={(e) => {
 //                     e.currentTarget.onerror = null;
 //                     e.currentTarget.src =
-//                       "https://sriangalammanmatrimony.com/photoprocess.php?image=images/nophoto.jpg&square=200";
+//                       "/nophoto.jpg";
 //                   }}
 //                 />
 //               </div>
@@ -278,7 +278,7 @@ export default function IDSearchPage() {
   const [error, setError] = useState(null);
   const SEARCH_API = `${process.env.REACT_APP_API_BASE || ""}/api/auth/searchByMatriID`;
   const fallbackImg =
-    "https://sriangalammanmatrimony.com/photoprocess.php?image=images/nophoto.jpg&square=200";
+    "/nophoto.jpg";
 
   useEffect(() => {
     const email = localStorage.getItem("loggedInEmail");

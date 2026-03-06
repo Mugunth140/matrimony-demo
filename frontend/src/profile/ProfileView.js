@@ -1389,7 +1389,7 @@ const heightMatch = (minH, maxH, actual) => {
                         {/* Watermark Text */}
                         <div className="absolute inset-0 flex items-center justify-center">
                           <span className="text-white text-3xl md:text-4xl font-bold tracking-widest rotate-[-25deg] opacity-30 select-none">
-                            Sri Angalamman Matrimony
+                            Dream Matrimony
                           </span>
                         </div>
                       </div>

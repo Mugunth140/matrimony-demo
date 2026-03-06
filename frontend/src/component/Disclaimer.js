@@ -48,19 +48,19 @@ const Disclaimer = () => {
           >
             <p>
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>{" "}
               is not responsible for any incorrect or inaccurate content posted
               on the site or in connection with the{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>{" "}
               service, whether caused by users visiting the site, members, or by
               any of the equipment or programming associated with or utilized in
               the service. We are also not responsible for the conduct of any
               user or member of the service, whether online or offline.{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>{" "}
               assumes no responsibility for any error, omission, interruption,
               deletion, defect, delay in operation or transmission,
@@ -70,7 +70,7 @@ const Disclaimer = () => {
 
             <p>
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>{" "}
               is not responsible for any technical malfunction or problem
               affecting telephone networks, computer systems, servers,
@@ -80,7 +80,7 @@ const Disclaimer = () => {
               data resulting from participation in or download of materials
               related to the{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>{" "}
               site or its services.
             </p>
@@ -88,7 +88,7 @@ const Disclaimer = () => {
             <p>
               Under no circumstances will{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>{" "}
               be responsible for any loss or damage to any person resulting from
               anyone’s use of the site or the service and/or any content posted
@@ -98,12 +98,12 @@ const Disclaimer = () => {
             <p>
               The exchange of profiles through or by{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>{" "}
               should not be construed as an offer, recommendation, or guarantee
               of compatibility.{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>{" "}
               shall not be responsible for any loss, harm, or damage arising out
               of relationships formed through the site. The site and the service
@@ -111,7 +111,7 @@ const Disclaimer = () => {
               <strong className="text-pink-400">“AS-IS, AS-AVAILABLE”</strong>{" "}
               basis, and{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>{" "}
               expressly disclaims any warranty of fitness for a particular
               purpose, reliability, or non-infringement. We do not guarantee or

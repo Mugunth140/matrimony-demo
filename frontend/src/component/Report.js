@@ -1,4 +1,3 @@
-import React from "react";
 
 const Report = () => {
   return (
@@ -56,7 +55,7 @@ const Report = () => {
             <p>
               Your feedback helps us ensure that{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>{" "}
               remains a safe, genuine, and respectful platform for all members.
               We greatly appreciate your cooperation in maintaining the
@@ -67,10 +66,10 @@ const Report = () => {
               To report misuse or suspicious activity, please email us directly
               at{" "}
               <a
-                href="mailto:support@sriangalammanmatrimony.com"
+                href="mailto:support@dreammatrimony.com"
                 className="text-pink-400 underline font-semibold"
               >
-                support@sriangalammanmatrimony.com
+                support@dreammatrimony.com
               </a>{" "}
               with relevant details and evidence (if any). Our team will review
               your report and take appropriate action promptly.

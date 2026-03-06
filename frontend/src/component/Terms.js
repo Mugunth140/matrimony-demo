@@ -50,7 +50,7 @@ const TermsConditions = () => {
             <p>
               Welcome to{" "}
               <strong className="text-pink-400">
-                sriangalammanmatrimony.com
+                dreammatrimony.com
               </strong>
               . To use this website (“Site”), you must register as a member
               (“Member”) and agree to these Terms of Use (“Agreement”). If you
@@ -119,7 +119,7 @@ const TermsConditions = () => {
               </h2>
               <p>
                 <strong className="text-pink-400">
-                  sriangalammanmatrimony.com
+                  dreammatrimony.com
                 </strong>{" "}
                 is not liable for any direct or indirect damages arising from
                 Site usage. The Site is provided “as-is” without warranties of
@@ -149,7 +149,7 @@ const TermsConditions = () => {
               <p>
                 You agree to indemnify and hold harmless{" "}
                 <strong className="text-pink-400">
-                  sriangalammanmatrimony.com
+                  dreammatrimony.com
                 </strong>{" "}
                 and its affiliates from any claims or damages arising from your
                 use of the Site or violation of these Terms.
@@ -166,7 +166,7 @@ const TermsConditions = () => {
                 communications. Promotional messages can be unsubscribed
                 anytime. These Terms form the complete agreement between you and{" "}
                 <strong className="text-pink-400">
-                  sriangalammanmatrimony.com
+                  dreammatrimony.com
                 </strong>
                 .
               </p>

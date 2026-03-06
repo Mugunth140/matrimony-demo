@@ -51,7 +51,7 @@ export default function AdminLoginPage() {
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-white tracking-wide">
-            Sri Angalamman Matrimony
+            Dream Matrimony
           </h1>
           <p className="text-sm text-gray-300 mt-1">
             Secure Admin Control Panel
@@ -133,7 +133,7 @@ export default function AdminLoginPage() {
 
         {/* Footer */}
         <p className="text-center text-xs text-gray-400 mt-6">
-          © {new Date().getFullYear()} Sri Angalamman Matrimony · Admin Access
+          © {new Date().getFullYear()} Dream Matrimony · Admin Access
           Only
         </p>
       </div>

@@ -1,9 +1,9 @@
 
 
+import AOS from "aos";
+import "aos/dist/aos.css";
 import React from "react";
 import { Link } from "react-router-dom";
-import "aos/dist/aos.css";
-import AOS from "aos";
 
 export default function About() {
   React.useEffect(() => {
@@ -33,7 +33,7 @@ export default function About() {
 
               <div className="relative z-10 flex flex-col items-center justify-center min-h-[350px] md:min-h-[400px] text-center p-8">
                 <h1 className="text-3xl md:text-5xl font-black text-white drop-shadow-lg">
-                  About Sriangalamman Matrimony
+                  About Dream Matrimony
                 </h1>
                 <p className="mt-3 text-base md:text-lg text-white/90 max-w-2xl drop-shadow-md">
                   Connecting hearts, creating destinies. Find your perfect match
@@ -57,19 +57,18 @@ export default function About() {
               </h2>
               <div className="w-20 h-1 bg-primary mx-auto mb-6 rounded-full"></div>
               <p className="max-w-3xl mx-auto text-gray-700 leading-relaxed text-lg">
-                Sri Angalamman Manamalai was established on the joyful occasion
-                of my 60th birthday and has been functioning successfully for
-                the past five and a half years with dedication, happiness, and
-                goodwill. This service helps connect two families by enabling
-                bride and groom seekers to find suitable life partners among
-                relatives and trusted connections with ease.
+                Dream Matrimony was established with a mission to connect
+                families and help individuals find meaningful, lasting
+                relationships. With dedication, trust, and goodwill, we bring
+                bride and groom seekers together with ease.
                 <br />
                 <br />
-                So far, we have proudly facilitated over{" "}
-                <span className="font-semibold">8,600 marriages</span>. With a
-                strong focus on trust, convenience, and genuine relationships,
-                Sri Angalamman Manamalai continues to support individuals in
-                finding their life partners smoothly and respectfully.
+                So far, we have proudly facilitated thousands of successful
+                marriages. With a strong focus on trust, convenience, and
+                genuine relationships,{" "}
+                <span className="font-semibold">Dream Matrimony</span> continues
+                to support individuals in finding their life partners smoothly
+                and respectfully.
               </p>
             </section>
 
@@ -153,7 +152,7 @@ export default function About() {
             {/* Call to Action Section */}
             <section className="text-center mt-20 mb-10" data-aos="fade-up">
               <h2 className="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">
-                Join Sriangalamman Matrimony
+                Join Dream Matrimony
               </h2>
               <p className="text-gray-700 max-w-2xl mx-auto mb-6 text-lg">
                 Create your profile today and take the first step toward finding

@@ -35,7 +35,7 @@ export default function PendingVerification() {
         <p className="text-gray-600 mb-6 leading-relaxed">
           Thank you for registering with{" "}
           <span className="text-pink-600 font-semibold">
-            Sriangalamman Matrimony
+            Dream Matrimony
           </span>
           ! Your profile is currently under review by our team.
         </p>
